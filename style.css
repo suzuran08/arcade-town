@@ -1,0 +1,216 @@
+/* 基本版面重置：讓網頁全螢幕且不出現捲軸 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #87ceeb;
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+/* 3D 畫布填滿整個視窗 */
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+}
+
+/* 隱藏元件的通用樣式 */
+.hidden {
+  display: none !important;
+}
+
+/* 互動提示文字：電腦版放在畫面下方中央 */
+#prompt {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 35, 0.85);
+  color: #ffffff;
+  border: 2px solid #ff4fd8;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 過關橫幅：固定在畫面上方中央 */
+#clear-banner {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff4fd8, #6b21a8);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* 進門與出門時的黑色淡入淡出遮罩 */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 20;
+}
+
+#fade-overlay.active {
+  opacity: 1;
+}
+
+/* p5.js 遊戲的全螢幕 iframe */
+#game-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000000;
+  z-index: 30;
+}
+
+/* 手機觸控按鈕容器：電腦版預設隱藏 */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* 觸控按鈕共用外觀 */
+.ctrl-btn {
+  pointer-events: auto;
+  touch-action: none;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(25, 25, 40, 0.65);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ctrl-btn:active {
+  background: rgba(255, 79, 216, 0.8);
+}
+
+/* 左下角方向鍵十字排版 */
+.dpad {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 6px;
+}
+
+.dpad button {
+  border-radius: 12px;
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 3; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+
+/* 飛行專用上升／下降按鈕 */
+.fly-controls {
+  position: fixed;
+  right: 24px;
+  bottom: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fly-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border-color: #facc15;
+  font-size: 22px;
+}
+
+/* 右下角功能鍵群組（G 掃把 + F 機車 + E 開門） */
+.action-group {
+  position: fixed;
+  right: 20px;
+  bottom: 36px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* 右下角圓形 E 按鈕 */
+.action-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border-color: #ff4fd8;
+  font-size: 24px;
+}
+
+/* 右下角圓形 F 按鈕（進出機車） */
+.vehicle-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border-color: #38bdf8;
+  font-size: 24px;
+}
+
+/* 右下角圓形 G 按鈕（騎乘飛行掃把） */
+.broom-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border-color: #facc15;
+  font-size: 24px;
+}
+
+/* 手機模式（小螢幕或觸控裝置）：顯示虛擬按鍵，提示文字改放畫面上方 */
+@media (max-width: 900px), (pointer: coarse) {
+  #mobile-controls {
+    display: block;
+  }
+
+  #prompt {
+    bottom: auto;
+    top: 20px;
+    font-size: 16px;
+    padding: 10px 18px;
+  }
+
+  #clear-banner {
+    top: 72px;
+    font-size: 20px;
+    padding: 12px 20px;
+  }
+}

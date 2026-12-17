@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮與電玩店</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 設定 importmap，讓程式可以直接 import "three"，不使用 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 場景容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 過關得分橫幅（畫面上方中央） -->
+  <div id="clear-banner" class="hidden">闖關完成！得分 0 / 3</div>
+
+  <!-- 互動提示文字（電腦在下方中央，手機在上方） -->
+  <div id="prompt" class="hidden">按 E 開門</div>
+
+  <!-- 進門轉場用的全螢幕黑幕 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 內嵌 p5.js 電動玩具遊戲的全螢幕 iframe -->
+  <iframe id="game-frame" class="hidden" title="電玩店遊戲"></iframe>
+
+  <!-- 手機版觸控按鈕（左下方向鍵、右下 G 掃把 / F 機車 / E 開門與飛行升降鍵） -->
+  <div id="mobile-controls">
+    <div class="dpad">
+      <button id="btn-up" class="ctrl-btn dpad-up" aria-label="前進">↑</button>
+      <button id="btn-left" class="ctrl-btn dpad-left" aria-label="左轉">←</button>
+      <button id="btn-down" class="ctrl-btn dpad-down" aria-label="後退">↓</button>
+      <button id="btn-right" class="ctrl-btn dpad-right" aria-label="右轉">→</button>
+    </div>
+
+    <!-- 飛行時才顯示的上升／下降按鈕 -->
+    <div id="mobile-fly-controls" class="fly-controls hidden">
+      <button id="btn-ascend" class="ctrl-btn fly-btn" aria-label="上升">▲</button>
+      <button id="btn-descend" class="ctrl-btn fly-btn" aria-label="下降">▼</button>
+    </div>
+
+    <div class="action-group">
+      <button id="btn-broom" class="ctrl-btn broom-btn" aria-label="騎乘掃把">G</button>
+      <button id="btn-vehicle" class="ctrl-btn vehicle-btn" aria-label="騎乘機車">F</button>
+      <button id="btn-action" class="ctrl-btn action-btn" aria-label="開門">E</button>
+    </div>
+  </div>
+
+  <!-- 載入主程式 -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
